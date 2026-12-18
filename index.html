@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10121b">
+<title>Una pequeña sorpresa ✨</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 24px; overflow: hidden; color: #f8f4ee;
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(ellipse at 18% 18%, rgba(122,101,150,.24), transparent 38%),
+      radial-gradient(ellipse at 85% 80%, rgba(171,133,91,.16), transparent 36%),
+      linear-gradient(145deg, #0b0d14, #171827 55%, #10121b);
+  }
+  .stars, .stars:before, .stars:after {
+    position: fixed; inset: 0; pointer-events: none; content: "";
+    background-image:
+      radial-gradient(1px 1px at 12% 22%, #fff 95%, transparent),
+      radial-gradient(1px 1px at 78% 17%, #e9d8b7 95%, transparent),
+      radial-gradient(2px 2px at 62% 72%, #fff 95%, transparent),
+      radial-gradient(1px 1px at 27% 83%, #fff 95%, transparent),
+      radial-gradient(1px 1px at 91% 54%, #e9d8b7 95%, transparent),
+      radial-gradient(1px 1px at 43% 39%, #fff 95%, transparent);
+    opacity: .55; animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  .stars:before { transform: translate(35px, 20px); opacity: .45; animation-delay: -2s; }
+  .stars:after { transform: translate(-22px, 35px); opacity: .35; animation-delay: -3s; }
+  @keyframes twinkle { from { opacity: .2; } to { opacity: .75; } }
+  .card {
+    width: min(100%, 470px); position: relative; z-index: 1;
+    padding: 42px 30px 34px; text-align: center;
+    border: 1px solid rgba(226,205,169,.25); border-radius: 26px;
+    background: rgba(14,16,25,.76); backdrop-filter: blur(12px);
+    box-shadow: 0 24px 90px rgba(0,0,0,.38);
+    animation: appear 900ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes appear { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+  .eyebrow { color: #cbb58e; font: 11px/1.4 Arial,sans-serif; letter-spacing: .24em; text-transform: uppercase; }
+  .moon { font-size: 42px; margin: 20px 0 14px; filter: drop-shadow(0 0 18px rgba(236,211,160,.5)); }
+  h1 { margin: 0 0 15px; font-size: clamp(32px, 8vw, 43px); font-weight: 400; letter-spacing: -.03em; }
+  .intro { color: #c9c5c1; font: 15px/1.7 Arial,sans-serif; margin: 0 auto 22px; max-width: 320px; }
+  .message {
+    margin: 0 auto 25px; padding: 20px 16px; max-width: 350px;
+    border-top: 1px solid rgba(226,205,169,.22);
+    border-bottom: 1px solid rgba(226,205,169,.22);
+    color: #eee5d8; font-size: 19px; line-height: 1.55;
+  }
+  .message span { color: #d8bd8d; }
+  button {
+    border: 0; border-radius: 999px; padding: 14px 24px; cursor: pointer;
+    color: #17151a; background: linear-gradient(135deg, #e8d6b4, #c6a879);
+    font: 600 14px Arial,sans-serif; box-shadow: 0 8px 24px rgba(198,168,121,.2);
+    transition: transform .2s ease, filter .2s ease;
+  }
+  button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+  #reply { min-height: 26px; margin: 17px 0 0; color: #d8bd8d; font: 13px/1.5 Arial,sans-serif; }
+  .footer { margin-top: 25px; color: #777783; font: 10px Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="card">
+  <div class="eyebrow">Una pequeña sorpresa</div>
+  <div class="moon" aria-hidden="true">☾</div>
+  <h1>Hola, chula.</h1>
+  <p class="intro">Tal vez no esperabas encontrar esto, pero quería dejarte un detalle diferente.</p>
+  <p class="message">
+    Solo quería decirte que tienes unos ojos hermosos y una sonrisa que también lo es…<br>
+    y que a veces, <span>hacer sonreír a alguien</span> ya es un buen motivo para hacer algo especial. ✨
+  </p>
+  <button type="button" id="smile">¿Te saqué una sonrisa? 😘</button>
+  <p id="reply" aria-live="polite"></p>
+  <div class="footer">Hecho con una pequeña intención bonita</div>
+</main>
+<script>
+  const button = document.getElementById('smile');
+  const reply = document.getElementById('reply');
+  button.addEventListener('click', () => {
+    reply.textContent = 'Ten una noche increíble, mi preciosa. 😘';
+    button.textContent = '¡Eso quería! ✨';
+  });
+</script>
+</body>
+</html>
